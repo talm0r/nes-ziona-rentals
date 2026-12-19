@@ -16,4 +16,4 @@
 - `data/listings.json` — המאגר (ה־DB)
 - `index.html` — דף השיתוף, קורא את המאגר ומציג כרטיסי דירות עם סינון ומיון
 - `API.md` — הוראות עדכון לסוכנים: סכמה, חוקי דדופ, תהליך commit
-- `.github/workflows/pages.yml` — פרסום אוטומטי ל־GitHub Pages בכל push ל־`main`
+- GitHub Pages מוגדר Deploy from branch `main` (root) — מתעדכן אוטומטית בכל push

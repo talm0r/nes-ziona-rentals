@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דירות להשכרה בנס ציונה</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--text:#1c2430;--muted:#667085;--line:#e4e7ec;--accent:#2563eb;--chip:#eef2ff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text)}
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:16px;position:sticky;top:0;z-index:5}
+  h1{margin:0 0 4px;font-size:20px}
+  .sub{color:var(--muted);font-size:13px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+  select,label.chk{font-size:14px}
+  select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  label.chk{display:flex;gap:4px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+  main{max-width:900px;margin:0 auto;padding:16px;display:grid;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .photo{width:100%;height:200px;object-fit:cover;background:#e8ebf0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+  .body{padding:14px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .price{font-size:20px;font-weight:700}
+  .price.none{color:var(--muted);font-size:16px}
+  .badge{background:var(--chip);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+  .badge.fav{background:#fff4e5;color:#b54708}
+  .title{font-weight:600;margin:6px 0 2px}
+  .meta{color:var(--muted);font-size:13px}
+  .feats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .feat{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12.5px}
+  .summary{font-size:14px;line-height:1.5;margin:6px 0}
+  .actions{display:flex;gap:14px;margin-top:10px;font-size:14px;flex-wrap:wrap}
+  a{color:var(--accent);text-decoration:none;font-weight:600}
+  .empty{text-align:center;color:var(--muted);padding:40px 0}
+  @media(min-width:640px){main{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏠 דירות להשכרה בנס ציונה</h1>
+  <div class="sub" id="sub">טוען…</div>
+  <div class="filters">
+    <select id="rooms"><option value="">כל החדרים</option><option>2.5</option><option>3</option><option>3.5</option><option>4</option></select>
+    <select id="price"><option value="">כל המחירים</option><option value="5000">עד 5,000 ₪</option><option value="6000">עד 6,000 ₪</option><option value="7000">עד 7,000 ₪</option></select>
+    <select id="source"><option value="">כל המקורות</option><option value="facebook_group">קבוצות פייסבוק</option><option value="marketplace">Marketplace</option><option value="yad2">יד2</option><option value="madlan">מדלן</option><option value="other">אחר</option></select>
+    <select id="sort"><option value="date">מיון: חדש קודם</option><option value="priceAsc">מחיר: נמוך לגבוה</option><option value="priceDesc">מחיר: גבוה לנמוך</option></select>
+    <label class="chk"><input type="checkbox" id="hideIrr" checked> הסתר לא רלוונטיות</label>
+    <label class="chk"><input type="checkbox" id="favOnly"> מועדפים בלבד</label>
+  </div>
+</header>
+<main id="list"><div class="empty">טוען דירות…</div></main>
+<script>
+const SRC={facebook_group:"קבוצת פייסבוק",marketplace:"Marketplace",yad2:"יד2",madlan:"מדלן",other:"אחר"};
+let DATA={listings:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function feats(l){
+  const f=[];
+  if(l.floor!=null)f.push("קומה "+l.floor);
+  if(l.elevator)f.push("מעלית");
+  if(l.parking)f.push("חניה");
+  if(l.balcony)f.push("מרפסת: "+l.balcony);
+  if(l.mamad)f.push('ממ"ד');
+  if(l.furnished)f.push(esc(l.furnished));
+  if(l.entry_date)f.push("כניסה: "+esc(l.entry_date));
+  if(l.broker===true)f.push("מתיווך");
+  if(l.broker===false)f.push("ללא תיווך");
+  return f;
+}
+function render(){
+  let ls=DATA.listings.slice();
+  const rooms=$("rooms").value,price=$("price").value,src=$("source").value,sort=$("sort").value;
+  if(rooms)ls=ls.filter(l=>String(l.rooms)===rooms);
+  if(price)ls=ls.filter(l=>l.price_ils_month!=null&&l.price_ils_month<=+price);
+  if(src)ls=ls.filter(l=>l.source===src);
+  if($("hideIrr").checked)ls=ls.filter(l=>!l.status?.irrelevant);
+  if($("favOnly").checked)ls=ls.filter(l=>l.status?.favorite);
+  if(sort==="date")ls.sort((a,b)=>(b.posted_date||"").localeCompare(a.posted_date||""));
+  if(sort==="priceAsc")ls.sort((a,b)=>(a.price_ils_month??1e9)-(b.price_ils_month??1e9));
+  if(sort==="priceDesc")ls.sort((a,b)=>(b.price_ils_month??-1)-(a.price_ils_month??-1));
+  const upd=DATA.updated_at?new Date(DATA.updated_at).toLocaleString("he-IL"):"";
+  $("sub").textContent=`${ls.length} דירות מוצגות · 2.5–4 חדרים · עד 7,000 ₪ · עודכן: ${upd}`;
+  $("list").innerHTML=ls.length?ls.map(l=>`
+  <article class="card">
+    ${l.photo_url?`<img class="photo" src="${esc(l.photo_url)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=photo>אין תמונה</div>'">`:`<div class="photo">אין תמונה במודעה</div>`}
+    <div class="body">
+      <div class="row">
+        ${l.price_ils_month!=null?`<span class="price">${l.price_ils_month.toLocaleString("he-IL")} ₪</span>`:`<span class="price none">מחיר לא צוין</span>`}
+        <span><span class="badge">${esc(SRC[l.source]||l.source)}</span>${l.status?.favorite?' <span class="badge fav">⭐ מועדף</span>':""}${l.status?.contacted?' <span class="badge">דיברנו איתם</span>':""}</span>
+      </div>
+      <div class="title">${esc(l.title||("דירת "+l.rooms+" חדרים"))} · ${l.rooms} חדרים</div>
+      <div class="meta">${esc([l.area,l.street].filter(Boolean).join(" · "))} · פורסם ${esc(l.posted_date||"")}</div>
+      <div class="feats">${feats(l).map(f=>`<span class="feat">${f}</span>`).join("")}</div>
+      <p class="summary">${esc(l.summary||"")}</p>
+      <div class="actions">
+        <a href="${esc(l.url)}" target="_blank" rel="noopener">למודעה המקורית ↗</a>
+        ${l.phone?`<a href="tel:${esc(l.phone)}">📞 ${esc(l.phone)}</a>`:""}
+      </div>
+    </div>
+  </article>`).join(""):`<div class="empty">אין דירות שתואמות את הסינון</div>`;
+}
+["rooms","price","source","sort","hideIrr","favOnly"].forEach(id=>$(id).addEventListener("change",render));
+fetch("data/listings.json?v="+Date.now()).then(r=>r.json()).then(d=>{DATA=d;render();})
+ .catch(()=>{$("list").innerHTML='<div class="empty">שגיאה בטעינת הנתונים</div>';});
+</script>
+</body>
+</html>

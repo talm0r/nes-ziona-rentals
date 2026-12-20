@@ -33,6 +33,14 @@
   .summary{font-size:14px;line-height:1.5;margin:6px 0}
   .actions{display:flex;gap:14px;margin-top:10px;font-size:14px;flex-wrap:wrap}
   a{color:var(--accent);text-decoration:none;font-weight:600}
+  .listing-button,.local-panel button{appearance:none;border:1px solid var(--line);border-radius:7px;background:#fff;padding:6px 10px;min-height:36px;font:inherit;color:var(--text);cursor:pointer}
+  .listing-button:hover,.local-panel button:hover{background:var(--chip)}
+  .listing-button:focus-visible,.local-panel button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .local-panel{padding:0 16px;max-width:900px;margin:12px auto 0;font-size:13px;color:var(--muted)}
+  .local-panel p{margin:3px 0}
+  .local-panel button{margin-top:4px}
+  .card.locally-hidden .listing-button{border-color:var(--accent);color:var(--accent)}
+  .local-panel [hidden]{display:none}
   .empty{text-align:center;color:var(--muted);padding:40px 0}
   @media(min-width:640px){main{grid-template-columns:1fr 1fr}}
 </style>
@@ -48,9 +56,15 @@
     <select id="sort" aria-label="מיון"><option value="date">מיון: חדש קודם</option><option value="priceAsc">מחיר: נמוך לגבוה</option><option value="priceDesc">מחיר: גבוה לנמוך</option></select>
     <label class="chk"><input type="checkbox" id="hideIrr" checked> הסתר לא רלוונטיות</label>
     <label class="chk"><input type="checkbox" id="favOnly"> מועדפים בלבד</label>
+    <label class="chk"><input type="checkbox" id="showLocal"> הצגת דירות שהסתרתי</label>
   </div>
 </header>
+<aside class="local-panel" aria-label="סימון דירות">
+  <p>״לא רלוונטי״ מסתיר את הדירה בדפדפן הזה בלבד.</p>
+  <p id="listingActionStatus" role="status" aria-live="polite"></p>
+  <button id="undoLocal" type="button" hidden>ביטול הסתרה אחרונה</button>
+</aside>
 <main id="list"><div class="empty">טוען דירות…</div></main>
-<script src="app.js" defer></script>
+<script src="app.js?v=local-hide-1" defer></script>
 </body>
 </html>

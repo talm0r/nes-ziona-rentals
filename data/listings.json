@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T10:50:31+02:00",
+  "updated_at": "2026-12-21T20:12:10+02:00",
   "criteria": {
     "city": "נס ציונה",
     "rooms_min": 2.5,
@@ -743,7 +743,7 @@
       "parking": null,
       "mamad": null,
       "broker": false,
-      "entry_date": null,
+      "entry_date": "מיידית",
       "posted_date": null,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-21",
@@ -761,7 +761,10 @@
         "favorite": false,
         "contacted": false
       },
-      "duplicate_urls": []
+      "duplicate_urls": [
+        "https://facebook.com/groups/191261137688290/permalink/3806653072815727/",
+        "https://facebook.com/groups/191261137688290/permalink/3806310176183350/"
+      ]
     },
     {
       "title": "הבנים 1, נס ציונה",
@@ -786,68 +789,6 @@
       "rooms": 4,
       "price_ils_month": null,
       "floor": 0,
-      "phone": null,
-      "status": {
-        "irrelevant": false,
-        "favorite": false,
-        "contacted": false
-      },
-      "duplicate_urls": []
-    },
-    {
-      "title": null,
-      "area": "קרוב למרכז",
-      "street": null,
-      "balcony": "מרפסת",
-      "furnished": "מרוהטת",
-      "summary": "דירת 3 חדרים, 93 מ\"ר, מרוהטת עם מרפסת בקומה 1 קרוב למרכז נס ציונה, כניסה מיידית, 5,800 ₪ לחודש, מפרטי.",
-      "elevator": null,
-      "parking": null,
-      "mamad": null,
-      "broker": false,
-      "entry_date": null,
-      "posted_date": "2026-12-20",
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
-      "id": "facebook_group:3806653072815727",
-      "source": "facebook_group",
-      "source_id": "3806653072815727",
-      "url": "https://facebook.com/groups/191261137688290/permalink/3806653072815727/",
-      "photo_url": null,
-      "rooms": 3,
-      "price_ils_month": 5800,
-      "floor": 1,
-      "phone": null,
-      "status": {
-        "irrelevant": false,
-        "favorite": false,
-        "contacted": false
-      },
-      "duplicate_urls": []
-    },
-    {
-      "title": null,
-      "area": "קרוב למרכז",
-      "street": null,
-      "balcony": "מרפסת",
-      "furnished": "מרוהטת",
-      "summary": "דירת 3 חדרים, 93 מ\"ר, מרוהטת עם מרפסת בקומה 1 קרוב למרכז נס ציונה, כניסה מיידית, 5,800 ₪ לחודש, מפרטי.",
-      "elevator": null,
-      "parking": null,
-      "mamad": null,
-      "broker": false,
-      "entry_date": null,
-      "posted_date": "2026-12-20",
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
-      "id": "facebook_group:3806310176183350",
-      "source": "facebook_group",
-      "source_id": "3806310176183350",
-      "url": "https://facebook.com/groups/191261137688290/permalink/3806310176183350/",
-      "photo_url": null,
-      "rooms": 3,
-      "price_ils_month": 5800,
-      "floor": 1,
       "phone": null,
       "status": {
         "irrelevant": false,
